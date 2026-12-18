@@ -18,8 +18,10 @@ if [[ -f $build_folder/lib/libncurses.a ]] && [[ -z $FORCE_REBUILD || $FORCE_REB
 fi
 
 if [ ! -d $2/source/$1 ]; then
-  $curr_dirname/download-and-unpack.sh \
-    ftp://ftp.gnu.org/gnu/ncurses/ncurses-$1.tar.gz $2
+  $curr_dirname/download-and-unpack.sh $2 \
+    https://mirrors.kernel.org/gnu/ncurses/ncurses-$1.tar.gz \
+    https://ftpmirror.gnu.org/ncurses/ncurses-$1.tar.gz \
+    ftp://ftp.gnu.org/gnu/ncurses/ncurses-$1.tar.gz
 
   mv $2/ncurses-$1 $2/source/$1
   cd $2/source/$1
