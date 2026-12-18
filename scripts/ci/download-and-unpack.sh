@@ -11,8 +11,10 @@ download_and_unpack() {
   mkdir -p "$dest"
   tmp="$(mktemp)"
   for url in "$first_url" "$@"; do
-    if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 30 --max-time 600 \
-      -o "$tmp" "$url" && tar xzf "$tmp" -C "$dest"; then
+    if curl -fsSL --retry 1 --retry-all-errors --retry-delay 1 --connect-timeout 20 --max-time 600 \
+      -o "$tmp" "$url" \
+      && tar tzf "$tmp" >/dev/null 2>&1 \
+      && tar xzf "$tmp" -C "$dest"; then
       rm -f "$tmp"
       return 0
     fi

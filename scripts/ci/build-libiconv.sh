@@ -19,8 +19,8 @@ fi
 
 if [ ! -d $2/source/$1 ]; then
   $curr_dirname/download-and-unpack.sh \
-    https://mirrors.kernel.org/gnu/libiconv/libiconv-$1.tar.gz $2 \
-    https://ftpmirror.gnu.org/libiconv/libiconv-$1.tar.gz \
+    https://ftpmirror.gnu.org/libiconv/libiconv-$1.tar.gz $2 \
+    https://mirrors.kernel.org/gnu/libiconv/libiconv-$1.tar.gz \
     https://ftp.gnu.org/gnu/libiconv/libiconv-$1.tar.gz
 
   mv $2/libiconv-$1 $2/source/$1
