@@ -181,8 +181,7 @@ fi
 ###################
 # Build brotli
 ###################
-# Brotli version must match Node.js one
-# But brotli only started being shipped with Node 12
+# Brotli version is pinned; it is also vendored in curl-for-windows (see deps/curl-for-windows/brotli/brotli.gyp)
 # BROTLI_NODEJS=$(node -e "console.log(process.versions.brotli || '')")
 BROTLI_DEFAULT_RELEASE=${BROTLI_NODEJS:-1.2.1}
 BROTLI_RELEASE=${BROTLI_RELEASE:-$BROTLI_DEFAULT_RELEASE}

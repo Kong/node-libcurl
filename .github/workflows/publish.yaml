@@ -9,7 +9,7 @@ permissions: {}
 
 jobs:
   publish:
-    # Prerelease tags (e.g. 3.3.3-ver.1) only build release assets, never publish to npm
+    # Skip npm publish for semver prerelease tags (e.g. v3.3.3-ver.1); asset builds are handled by build-and-release.yaml
     if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-24.04
     permissions:
