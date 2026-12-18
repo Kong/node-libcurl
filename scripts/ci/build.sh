@@ -94,7 +94,7 @@ ls -al $LIBUNISTRING_BUILD_FOLDER/lib
 ###################
 # Build libidn2
 ###################
-LIBIDN2_RELEASE=${LIBIDN2_RELEASE:-2.1.1}
+LIBIDN2_RELEASE=${LIBIDN2_RELEASE:-2.3.8}
 LIBIDN2_DEST_FOLDER=$PREFIX_DIR/deps/libidn2
 ./scripts/ci/build-libidn2.sh $LIBIDN2_RELEASE $LIBIDN2_DEST_FOLDER >$LOGS_FOLDER/build-libidn2.log 2>&1
 export LIBIDN2_BUILD_FOLDER=$LIBIDN2_DEST_FOLDER/build/$LIBIDN2_RELEASE
@@ -103,8 +103,7 @@ ls -al $LIBIDN2_BUILD_FOLDER/lib
 ###################
 # Build OpenSSL
 ###################
-# OpenSSL version must match Node.js one
-OPENSSL_RELEASE=${OPENSSL_RELEASE:-$(node -e "console.log(process.versions.openssl.replace('+quic', ''))")}
+OPENSSL_RELEASE=${OPENSSL_RELEASE:-3.5.10}
 
 OPENSSL_DEST_FOLDER=$PREFIX_DIR/deps/openssl
 
@@ -130,8 +129,7 @@ unset KERNEL_BITS
 ###################
 # Build nghttp2
 ###################
-# nghttp2 version must match Node.js one
-NGHTTP2_RELEASE=${NGHTTP2_RELEASE:-$(node -e "console.log(process.versions.nghttp2)")}
+NGHTTP2_RELEASE=${NGHTTP2_RELEASE:-1.71.0}
 NGHTTP2_DEST_FOLDER=$PREFIX_DIR/deps/nghttp2
 echo "Building nghttp2 v$NGHTTP2_RELEASE"
 ./scripts/ci/build-nghttp2.sh $NGHTTP2_RELEASE $NGHTTP2_DEST_FOLDER >$LOGS_FOLDER/build-nghttp2.log 2>&1
@@ -183,10 +181,9 @@ fi
 ###################
 # Build brotli
 ###################
-# Brotli version must match Node.js one
-# But brotli only started being shipped with Node 12
+# Brotli version is pinned; it is also vendored in curl-for-windows (see deps/curl-for-windows/brotli/brotli.gyp)
 # BROTLI_NODEJS=$(node -e "console.log(process.versions.brotli || '')")
-BROTLI_DEFAULT_RELEASE=${BROTLI_NODEJS:-1.0.9}
+BROTLI_DEFAULT_RELEASE=${BROTLI_NODEJS:-1.2.1}
 BROTLI_RELEASE=${BROTLI_RELEASE:-$BROTLI_DEFAULT_RELEASE}
 BROTLI_DEST_FOLDER=$PREFIX_DIR/deps/brotli
 echo "Building brotli v$BROTLI_RELEASE"
@@ -211,7 +208,7 @@ ls -al $ZLIB_BUILD_FOLDER/lib
 # Build zstd
 ###################
 # We could build this only if libcurl version >= 7.72
-ZSTD_RELEASE=${ZSTD_RELEASE:-1.4.9}
+ZSTD_RELEASE=${ZSTD_RELEASE:-1.5.7}
 ZSTD_DEST_FOLDER=$PREFIX_DIR/deps/zstd
 echo "Building zstd v$ZSTD_RELEASE"
 ./scripts/ci/build-zstd.sh $ZSTD_RELEASE $ZSTD_DEST_FOLDER >$LOGS_FOLDER/build-zstd.log 2>&1

@@ -19,6 +19,7 @@
 #include <curl/urlapi.h>
 
 #include <cctype>
+#include <cstring>
 #include <iostream>
 #include <string>
 
@@ -1057,9 +1058,10 @@ int Easy::CbHstsRead(CURL* handle, struct curl_hstsentry* sts, void* userdata) {
       }
 
       Nan::Utf8String hostStrValue(hostPropertyValueChecked);
+      size_t hostLength = static_cast<size_t>(hostStrValue.length());
 
       // make sure str len is inside the given max length
-      if (static_cast<size_t>(hostStrValue.length()) > sts->namelen) {
+      if (hostLength > sts->namelen) {
         v8::Local<v8::Value> typeError = Nan::TypeError(
             "The host property value returned from the HSTSREADFUNCTION callback function was "
             "invalid. The host string is too long.\n"
@@ -1071,7 +1073,10 @@ int Easy::CbHstsRead(CURL* handle, struct curl_hstsentry* sts, void* userdata) {
         return returnValue;
       }
 
-      sts->name = *hostStrValue;
+      // libcurl provides the destination buffer; copy into it instead of
+      // pointing sts->name at the temporary Utf8String buffer
+      memcpy(sts->name, *hostStrValue, hostLength);
+      sts->name[hostLength] = '\0';
       sts->includeSubDomains = Nan::To<bool>(includeSubDomainsPropertyValueChecked).FromJust();
 
       if (expirePropertyValueChecked->IsString()) {

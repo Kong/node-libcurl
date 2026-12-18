@@ -209,7 +209,8 @@ describe('setOpt()', () => {
   if (Curl.isVersionGreaterOrEqualThan(7, 71, 0)) {
     describe('BLOB', () => {
       it('should be able to set blob value back to null', () => {
-        curl.setOpt('SSLKEY_BLOB', Buffer.from([]))
+        // curl 8.24 rejects zero-length blobs, so use a non-empty buffer here
+        curl.setOpt('SSLKEY_BLOB', Buffer.from('key'))
         curl.setOpt('SSLKEY_BLOB', null)
       })
 

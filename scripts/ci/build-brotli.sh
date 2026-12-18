@@ -41,23 +41,18 @@ if [ "$(uname)" == "Darwin" ]; then
   export LDFLAGS=""
 fi
 
-../configure-cmake \
-  --prefix=$build_folder \
-  --disable-debug \
-  --pass-thru \
+# brotli 1.2.1 dropped the configure-cmake wrapper; invoke cmake directly
+cmake .. \
+  -DCMAKE_BUILD_TYPE=Release \
+  -DBUILD_SHARED_LIBS=OFF \
+  -DBROTLI_DISABLE_TESTS=ON \
+  -DBROTLI_BUILD_TOOLS=OFF \
+  -DCMAKE_POSITION_INDEPENDENT_CODE=ON \
   -DCMAKE_POLICY_VERSION_MINIMUM=3.5 \
   -DCMAKE_INSTALL_PREFIX:PATH=$build_folder \
   -DCMAKE_ARCHIVE_OUTPUT_DIRECTORY:PATH=$build_folder/lib \
   -DCMAKE_LIBRARY_OUTPUT_DIRECTORY:PATH=$build_folder/lib
 
-make
+cmake --build . --parallel
 
 cp -r $2/source/$1/c/include $build_folder/include
-
-# static libraries are built with -static suffix, remove it
-# also remove the dynamic ones, so they are not used
-for filename in $build_folder/lib/*.a; do
-  mv $filename $(echo "$filename" | sed "s/-static//g")
-done
-
-find $build_folder/lib/ -not -type d -not -name '*.a' -delete
