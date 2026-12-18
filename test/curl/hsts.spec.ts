@@ -265,7 +265,8 @@ if (Curl.isVersionGreaterOrEqualThan(7, 74, 0)) {
             expire: false,
           },
           {
-            host: 'a'.repeat(1024),
+            // libcurl 8.24 raised MAX_HSTS_HOSTLEN from 256 to 2048
+            host: 'a'.repeat(2049),
           },
         ]
 
