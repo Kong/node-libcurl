@@ -9,6 +9,8 @@ permissions: {}
 
 jobs:
   publish:
+    # Prerelease tags (e.g. 3.3.3-ver.1) only build release assets, never publish to npm
+    if: ${{ !contains(github.ref_name, '-') }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read # Required for actions/checkout
