@@ -1,15 +1,16 @@
 #!/bin/sh
-# download_and_unpack <destination> <url> [<url> ...]
+# download_and_unpack <url> <destination> [<fallback-url> ...]
 #
 # Tries each URL in order until one downloads and unpacks cleanly.
 set -eu
 
 download_and_unpack() {
-  dest="$1"
-  shift
+  first_url="$1"
+  dest="$2"
+  shift 2
   mkdir -p "$dest"
   tmp="$(mktemp)"
-  for url in "$@"; do
+  for url in "$first_url" "$@"; do
     if curl -fsSL --retry 3 --retry-all-errors --retry-delay 2 --connect-timeout 30 --max-time 600 \
       -o "$tmp" "$url" && tar xzf "$tmp" -C "$dest"; then
       rm -f "$tmp"
