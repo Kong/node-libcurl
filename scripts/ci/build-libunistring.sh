@@ -20,7 +20,7 @@ if [[ -f $build_folder/lib/libunistring.a ]] && [[ -z $FORCE_REBUILD || $FORCE_R
 fi
 
 if [ ! -d $2/source/$1 ]; then
-  $curr_dirname/download-and-unpack.sh https://ftpmirror.gnu.org/libunistring/libunistring-$1.tar.gz $2
+  $curr_dirname/download-and-unpack.sh https://ftp.gnu.org/gnu/libunistring/libunistring-$1.tar.gz $2
 
   mv $2/libunistring-$1 $2/source/$1
   cd $2/source/$1
