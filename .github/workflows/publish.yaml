@@ -35,6 +35,6 @@ jobs:
       - name: Build
         run: npm run build:dist
       - name: Publish Package
-        run: npm publish --access public --no-git-checks --provenance --tag ${{ github.sha }}
+        run: npm publish --access public --no-git-checks --provenance --tag latest
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
