@@ -9,6 +9,8 @@ permissions: {}
 
 jobs:
   publish:
+    # Skip npm publish for temporary asset verification tags (e.g. v3.3.3-ver.1); beta tags publish to the beta dist-tag.
+    if: ${{ !contains(github.ref_name, '-ver.') }}
     runs-on: ubuntu-24.04
     permissions:
       contents: read # Required for actions/checkout
@@ -33,6 +35,12 @@ jobs:
       - name: Build
         run: npm run build:dist
       - name: Publish Package
-        run: npm publish --access public --no-git-checks --provenance --tag ${{ github.sha }}
+        run: |
+          if [[ "${GITHUB_REF_NAME}" == *-* ]]; then
+            NPM_TAG=beta
+          else
+            NPM_TAG=latest
+          fi
+          npm publish --access public --no-git-checks --provenance --tag "${NPM_TAG}"
         env:
           NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
