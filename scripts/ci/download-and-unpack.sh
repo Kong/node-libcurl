@@ -1,30 +1,15 @@
 #!/bin/sh
-# download_and_unpack <url> <destination> [<fallback-url> ...]
-#
-# Tries each URL in order until one downloads and unpacks cleanly.
+# https://stackoverflow.com/a/13350100/710693
 set -eu
 
+# download tar gz file from source_url and unpack it to destination
+# download_and_upack <source_url> <destination>
 download_and_unpack() {
-  first_url="$1"
-  dest="$2"
-  shift 2
-  mkdir -p "$dest"
-  tmp="$(mktemp)"
-  for url in "$first_url" "$@"; do
-    if curl -fsSL --retry 1 --retry-all-errors --retry-delay 1 --connect-timeout 20 --max-time 600 \
-      -o "$tmp" "$url" \
-      && tar tzf "$tmp" >/dev/null 2>&1 \
-      && tar xzf "$tmp" -C "$dest"; then
-      rm -f "$tmp"
-      return 0
-    fi
-    echo "download failed from $url, trying next mirror" >&2
-    rm -f "$tmp"
-  done
-  echo "all download mirrors failed" >&2
-  return 1
+  mkdir -p $2
+  # User agent for Edge on macOS
+  curl -A "Mozilla/5.0 (Macintosh; Intel Mac OS X 10_15_7) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/94.0.4606.71 Safari/537.36 Edg/94.0.992.38" -sL $1 | tar xzf - -C $2
 }
 
-if [ "${1:-}" != "--source-only" ]; then
-  download_and_unpack "$@"
+if [ "${1}" != "--source-only" ]; then
+  download_and_unpack "${@}"
 fi
